@@ -1,0 +1,26 @@
+{
+  "name": "make-it-happen",
+  "version": "1.0.0",
+  "description": "Awesome task application for PGM-3",
+  "main": "src/app.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/app.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pgmgent-pgm-3/make-it-happen-omerasik.git"
+  },
+  "author": "Asik Omer",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/pgmgent-pgm-3/make-it-happen-omerasik/issues"
+  },
+  "homepage": "https://github.com/pgmgent-pgm-3/make-it-happen-omerasik#readme",
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
