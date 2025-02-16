@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Make IT Happen</title>
+    <link rel="stylesheet" href="/main.css">
+</head>
+<body>
+  <header class="top-header">
+    <span class="logo">✓</span>
+    <h1>Make IT Happen</h1>
+</header>
+ 
+    <nav class="categories-nav">
+        <h2>Categorieën</h2>
+        <ul>
+            <li>
+                <span>Default</span>
+                <button type="button" aria-label="Edit Default category">✏️</button>
+            </li>
+            <li>
+                <span>Goals</span>
+                <button type="button" aria-label="Edit Household category">✏️</button>
+            </li>
+            <li>
+                <span>Nieuwe Categorie</span>
+                <button type="button" aria-label="Favorite category">💛</button>
+            </li>
+        </ul>
+        <a href="/login" class="login-btn" target="_blank">LOGIN</a>
+ 
+ 
+    </nav>
+ 
+    <main>
+        <section class="active-tasks">
+            <h2>Pfff, zoveel werk!</h2>
+           
+            <form class="task-form" action="/add-task" method="POST">
+                <input type="text"
+                       name="taskName"
+                       placeholder="Wat moet er gebeuren?"
+                       aria-label="New task name">
+                <button type="submit" aria-label="Add new task">+</button>
+            </form>
+ 
+            <ul class="tasks-list">
+                <li>
+                    <article class="task">
+                        <button type="button" class="complete-btn" aria-label="complete-btn">✓</button>
+                        <p>PGM-3 taak indienen</p>
+                        <menu class="task-actions">
+                            <li><button type="button" aria-label="Edit">✏️</button></li>  <!--Ik heb voorlopig emoji gebruikt voor de buttons, maar dit gaat veranderen-->
+                            <li><button type="button" aria-label="Delete">🗑️</button></li>
+                        </menu>
+                    </article>
+                </li>
+                <li>
+                    <article class="task">
+                        <button type="button" class="complete-btn" aria-label="Mark as complete">✓</button>
+                        <p>Sporten 3x per week</p>
+                        <menu class="task-actions">
+                            <li><button type="button" aria-label="Edit">✏️</button></li>
+                            <li><button type="button" aria-label="Delete">🗑️</button></li>
+                        </menu>
+                    </article>
+                </li>
+                <li>
+                    <article class="task">
+                        <button type="button" class="complete-btn" aria-label="Mark as complete">✓</button>
+                        <p>Werken aan projecten</p>
+                        <menu class="task-actions">
+                            <li><button type="button" aria-label="Edit">✏️</button></li>
+                            <li><button type="button" aria-label="Delete">🗑️</button></li>
+                        </menu>
+                    </article>
+                </li>
+            </ul>
+        </section>
+ 
+        <section class="completed-tasks">
+            <h2>Al gedaan!</h2>
+            <ul class="tasks-list">
+                <li>
+                    <article class="task">
+                        <p>Schoenen kopen</p>
+                        <menu class="task-actions">
+                            <li><button type="button" aria-label="Delete">🗑️</button></li>
+                        </menu>
+                    </article>
+                </li>
+            </ul>
+        </section>
+    </main>
+</body>
+</html>
