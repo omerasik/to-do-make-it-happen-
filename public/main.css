@@ -1,3 +1,151 @@
-body {
-    background-color: aquamarine;
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: Arial, sans-serif;
 }
+
+body {
+display: grid;
+grid-template-columns: 280px 1fr;
+grid-template-rows: auto 1fr;
+min-height: 100vh;
+background-color: #4340a0;
+color: white;
+}
+
+.top-header {
+background-color: #25031b;
+padding: 1rem 2rem;
+grid-column: 1 / -1;
+border-bottom: 1px solid #5eac15;
+display: flex;
+align-items: center;
+gap: 12px;
+}
+
+.logo {
+background-color: #88b116;
+width: 32px;
+height: 32px;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+color: white;
+font-size: 18px;
+}
+
+.categories-nav {
+background-color: #412809;
+padding: 20px;
+border-right: 1px solid #5eac15;
+display: flex;
+flex-direction: column;
+}
+
+.categories-nav h2 {
+color: white;
+margin-bottom: 15px;
+}
+
+.categories-nav ul {
+list-style: none;
+}
+
+.categories-nav li {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 10px;
+margin-bottom: 5px;
+cursor: pointer;
+border-radius: 4px;
+}
+
+.categories-nav li:hover {
+background-color: #2a2a40;
+}
+
+.login-btn {
+margin-top: auto;
+padding: 10px 20px;
+background-color: #032711;
+border-radius: 4px;
+color: white;
+text-decoration: none;
+cursor: pointer;
+}
+
+main {
+grid-column: 2;
+grid-row: 2;
+padding: 30px;
+}
+
+.task-form {
+display: flex;
+gap: 10px;
+margin: 20px 0;
+}
+
+.task-form input {
+flex: 1;
+padding: 12px;
+border: none;
+border-radius: 4px;
+background-color:white ;
+}
+
+.task-form button {
+padding: 0 20px;
+background-color: #da0808;
+border: none;
+border-radius: 4px;
+color: white;
+font-size: 20px;
+cursor: pointer;
+}
+
+.tasks-list {
+list-style: none;
+}
+
+.task {
+display: flex;
+align-items: center;
+gap: 10px;
+padding: 12px;
+background-color: white;
+margin-bottom: 10px;
+border-radius: 4px;
+color: #1a202c;
+}
+
+.complete-btn {
+color: #119122;
+background: none;
+border: none;
+cursor: pointer;
+font-size: 16px;
+}
+
+.task-actions {
+display: flex;
+gap: 8px;
+margin-left: auto;
+list-style: none;
+}
+
+.task-actions button {
+background: none;
+border: none;
+cursor: pointer;
+font-size: 16px;
+padding: 4px;
+}
+
+.completed-tasks {
+margin-top: 30px;
+}
+
