@@ -1,0 +1,15 @@
+const tableName = "TABLENAME";
+
+const seed = async function (knex) {
+
+  await knex(tableName).truncate();
+
+
+  await knex(tableName).insert([
+    { name: "Finish PGM-3 assignment", done: false },
+    { name: "Buy groceries", done: false },
+    { name: "Study for exam", done: true },
+  ]);
+};
+
+export { seed };
