@@ -1,4 +1,17 @@
-node_modules
+# General
+.cache
+package-lock.json
+
+# OS specific
 .DS_Store
-.idea
-.vscode
+
+# Node
+node_modules
+
+# Comment this out to exclude .env
+.env
+
+# Database
+knex_demo.sqlite3
+knex-demo.sqlite3
+database.sqlite3
