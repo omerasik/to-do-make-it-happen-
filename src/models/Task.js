@@ -5,7 +5,6 @@ import Category from "./Category.js";
 Model.knex(Knex);
 
 class Task extends Model {
-    
   static get tableName() {
     return "tasks";
   }
@@ -16,7 +15,6 @@ class Task extends Model {
         relation: Model.BelongsToOneRelation,
         modelClass: Category,
         join: {
-            
           from: "tasks.category_id",
           to: "categories.id",
         },

@@ -5,7 +5,8 @@
   "main": "src/app.js",
   "type": "module",
   "scripts": {
-    "start": "nodemon --env-file=.env ./src/app.js nodemon --config nodemon.json ./src/app.js"
+    "start": "nodemon --env-file=.env ./src/app.js nodemon --config nodemon.json ./src/app.js",
+    "dev": "nodemon src/app.js"
   },
   "repository": {
     "type": "git",
