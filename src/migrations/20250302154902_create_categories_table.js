@@ -1,7 +1,7 @@
 const tableName = "categories";
 
 export function up(knex) {
-  return knex.schema.createTable(tableName, (table) => {
+  return knex.schema.createTable(tableName, function (table) {
     table.increments("id").primary();
     table.string("name").notNullable();
     table.timestamps(true, true);
