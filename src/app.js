@@ -8,7 +8,11 @@ import * as TaskAPI from "./controllers/api/TaskController.js";
 import * as CategoryAPI from "./controllers/api/CategoryController.js";
 
 
+
 const app = express();
+
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
 // EJS & Layout
 app.use(expressLayouts);

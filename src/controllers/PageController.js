@@ -43,6 +43,7 @@ export const page = async (req, res) => {
   }
 };
 
+
 /**
  * Renders the login page.
  */
