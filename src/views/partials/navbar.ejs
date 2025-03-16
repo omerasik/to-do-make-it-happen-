@@ -1,10 +1,16 @@
 <nav class="categories-nav">
     <h2>Categorieën</h2>
-    <ul>
-        <li><span>Default</span> <button type="button">✏️</button></li>
-        <li><span>Goals</span> <button type="button">✏️</button></li>
-        <li><span>Nieuwe Categorie</span> <button type="button">💛</button></li>
+    <ul id="category-list">
+      <% categories.forEach(cat => { %>
+        <li data-id="<%= cat.id %>">
+          <a href="#" class="category-link"><%= cat.name %></a>
+          <button type="button" class="delete-category">🗑️</button>
+        </li>
+      <% }) %>
     </ul>
+    <form id="new-category-form">
+      <input type="text" name="categoryName" placeholder="Nieuwe Categorie">
+      <button type="submit">Toevoegen</button>
+    </form>
     <a href="/login" class="login-btn">LOGIN</a>
   </nav>
-  
