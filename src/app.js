@@ -7,7 +7,10 @@ import * as pages from "./controllers/PageController.js";
 import * as TaskAPI from "./controllers/api/TaskController.js";
 import * as CategoryAPI from "./controllers/api/CategoryController.js";
 
+// Contact 
 
+import contactValidation from "./middleware/contactValidation.js";
+import { contact, postContact } from "./controllers/ContactController.js";
 
 const app = express();
 
@@ -20,14 +23,12 @@ app.set("view engine", "ejs");
 app.set("layout", "layouts/main");
 app.set("views", path.resolve("src", "views"));
 
-
 // public
 app.use(express.static("public"));
 
 // route
 app.get("/", pages.home);
 app.get("/login", pages.login);
-
 
 // API routes - Tasks
 app.get("/api/tasks", TaskAPI.index);
@@ -42,6 +43,11 @@ app.get("/api/categories/:id", CategoryAPI.show);
 app.post("/api/categories", CategoryAPI.store);
 app.put("/api/categories/:id", CategoryAPI.update);
 app.delete("/api/categories/:id", CategoryAPI.destroy);
+
+// Contact routes 
+app.get("/contact", contact);
+app.post("/contact", contactValidation, postContact, contact);
+
 
 // error
 app.use((req, res) => {
