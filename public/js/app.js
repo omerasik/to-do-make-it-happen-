@@ -34,14 +34,18 @@ document.addEventListener("DOMContentLoaded", () => {
       const input = taskForm.querySelector('input[name="taskName"]');
       const taskName = input.value.trim();
       if (!taskName) return;
-  
-      const categoryId = 1;
-      try {
-        const response = await fetch(TASK_API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ name: taskName, done: false, category_id: categoryId })
-        });
+
+      // als er geen categorie is dan neemt die cat 1
+      const categoryId = window.currentCategoryId
+        ? parseInt(window.currentCategoryId)
+        : 1;
+
+        try {
+          const response = await fetch(TASK_API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ name: taskName, done: false, category_id: categoryId })
+          });
         if (!response.ok) throw new Error("Failed to add task");
         const newTask = await response.json();
         addTaskToDOM(newTask.task);
@@ -52,13 +56,40 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // klik instellingen
   document.addEventListener("click", async (e) => {
-    // category delete
+    // hier klik je op kategorie dan zie je de taken over die kategorie
+    if (e.target.matches(".category-link")) {
+      e.preventDefault();
+      const li = e.target.closest("li");
+      if (!li) return;
+      const catId = li.getAttribute("data-id");
+      if (!catId) return;
+
+      try {
+        const response = await fetch(`${CATEGORY_API_URL}/${catId}`);
+        if (!response.ok) throw new Error("Failed to fetch tasks for this category");
+        const categoryData = await response.json();
+        clearTaskLists();
+
+        if (categoryData.tasks && Array.isArray(categoryData.tasks)) {
+          categoryData.tasks.forEach((task) => {
+            addTaskToDOM(task);
+          });
+        }
+        window.currentCategoryId = catId;
+      } catch (error) {
+        console.error("Error fetching category tasks:", error);
+      }
+    }
+
+    // cat delete
     if (e.target.matches(".delete-category")) {
       const li = e.target.closest("li");
       if (!li) return;
       const catId = li.getAttribute("data-id");
       if (!catId) return;
+
       try {
         const response = await fetch(`${CATEGORY_API_URL}/${catId}`, { method: "DELETE" });
         if (!response.ok) throw new Error("Failed to delete category");
@@ -188,4 +219,11 @@ function moveTaskToCompleted(task) {
     </article>
   `;
   completedList.appendChild(li);
+}
+
+function clearTaskLists() {
+  const activeList = document.getElementById("active-tasks-list");
+  const completedList = document.getElementById("completed-tasks-list");
+  if (activeList) activeList.innerHTML = "";
+  if (completedList) completedList.innerHTML = "";
 }
