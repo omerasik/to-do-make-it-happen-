@@ -1,17 +1,18 @@
 import express from "express";
 import expressLayouts from "express-ejs-layouts";
 import path from "path";
-import * as pages from "./controllers/PageController.js";
-import cookieParser from "cookie-parser"
+import cookieParser from "cookie-parser";
 
-// API Controllers
+// controllers
+import * as pages from "./controllers/PageController.js"; 
 import * as TaskAPI from "./controllers/api/TaskController.js";
 import * as CategoryAPI from "./controllers/api/CategoryController.js";
 
-// Contact 
+// auth
+import AuthRegisterValidation from "./middleware/validation/AuthRegisterValidation.js";
+import * as AuthController from "./controllers/AuthController.js";
 
-import contactValidation from "./middleware/contactValidation.js";
-import { contact, postContact } from "./controllers/ContactController.js";
+
 
 const app = express();
 
@@ -32,6 +33,7 @@ app.use(express.static("public"));
 app.get("/", pages.home);
 app.get("/login", pages.login);
 
+
 // API routes - Tasks
 app.get("/api/tasks", TaskAPI.index);
 app.get("/api/tasks/:id", TaskAPI.show);
@@ -46,9 +48,26 @@ app.post("/api/categories", CategoryAPI.store);
 app.put("/api/categories/:id", CategoryAPI.update);
 app.delete("/api/categories/:id", CategoryAPI.destroy);
 
-// Contact routes 
-app.get("/contact", contact);
-app.post("/contact", contactValidation, postContact, contact);
+// Auth routes
+
+// login
+
+app.get("/login", AuthController.login);
+app.post("/login", AuthController.postLogin);
+
+// register
+
+app.get("/register", AuthController.register);
+app.post(
+  "/register",
+  AuthRegisterValidation,
+  AuthController.postRegister,
+  AuthController.register
+);
+
+// logout
+
+app.get("/logout", AuthController.logout);
 
 
 // error
