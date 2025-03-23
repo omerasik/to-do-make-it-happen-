@@ -2,6 +2,7 @@ import express from "express";
 import expressLayouts from "express-ejs-layouts";
 import path from "path";
 import * as pages from "./controllers/PageController.js";
+import cookieParser from "cookie-parser"
 
 // API Controllers
 import * as TaskAPI from "./controllers/api/TaskController.js";
@@ -16,6 +17,7 @@ const app = express();
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use(cookieParser());
 
 // EJS & Layout
 app.use(expressLayouts);
