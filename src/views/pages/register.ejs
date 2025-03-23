@@ -1,0 +1,41 @@
+<!-- src/views/pages/register.ejs -->
+<div class="auth-container">
+  <h2>Registreren</h2>
+
+  <% if (flash && flash.message) { %>
+    <div class="flash <%= flash.type %>"><%= flash.message %></div>
+  <% } %>
+
+  <form action="/register" method="POST">
+    <% inputs.forEach(function(input) { %>
+      <div class="form-group">
+        <label for="<%= input.name %>"><%= input.label %></label>
+        <input
+          type="<%= input.type %>"
+          name="<%= input.name %>"
+          id="<%= input.name %>"
+          value="<%= input.value %>"
+        />
+        <% if (input.err) { %>
+          <p class="error"><%= input.err %></p>
+        <% } %>
+      </div>
+    <% }); %>
+
+    <div class="form-group">
+      <label for="role">Rol</label>
+      <select name="role" id="role">
+        <option value="">-- Kies een rol --</option>
+        <% roles.forEach(function(r) { %>
+          <option value="<%= r.id %>"><%= r.name %></option>
+        <% }); %>
+      </select>
+      <% if (formErrorFields && formErrorFields.role) { %>
+        <p class="error"><%= formErrorFields.role %></p>
+      <% } %>
+    </div>
+    
+
+    <button type="submit">Registreer</button>
+  </form>
+</div>
