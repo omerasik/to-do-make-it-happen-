@@ -12,6 +12,8 @@ import * as CategoryAPI from "./controllers/api/CategoryController.js";
 import AuthRegisterValidation from "./middleware/validation/AuthRegisterValidation.js";
 import * as AuthController from "./controllers/AuthController.js";
 
+//jwtauth
+import { jwtAuth } from "./middleware/jwtAuth.js";
 
 
 const app = express();
@@ -68,6 +70,10 @@ app.post(
 // logout
 
 app.get("/logout", AuthController.logout);
+
+//jwtauth
+
+app.get("/", jwtAuth, pages.home);
 
 
 // error
