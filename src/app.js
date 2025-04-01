@@ -4,7 +4,7 @@ import path from "path";
 import cookieParser from "cookie-parser";
 
 // controllers
-import * as pages from "./controllers/PageController.js"; 
+import * as pages from "./controllers/PageController.js";
 import * as TaskAPI from "./controllers/api/TaskController.js";
 import * as CategoryAPI from "./controllers/api/CategoryController.js";
 
@@ -32,51 +32,31 @@ app.set("views", path.resolve("src", "views"));
 app.use(express.static("public"));
 
 // route
-app.get("/", pages.home);
-app.get("/login", pages.login);
-
-
-// API routes - Tasks
-app.get("/api/tasks", TaskAPI.index);
-app.get("/api/tasks/:id", TaskAPI.show);
-app.post("/api/tasks", TaskAPI.store);
-app.put("/api/tasks/:id", TaskAPI.update);
-app.delete("/api/tasks/:id", TaskAPI.destroy);
-
-// API routes - Categories
-app.get("/api/categories", CategoryAPI.index);
-app.get("/api/categories/:id", CategoryAPI.show);
-app.post("/api/categories", CategoryAPI.store);
-app.put("/api/categories/:id", CategoryAPI.update);
-app.delete("/api/categories/:id", CategoryAPI.destroy);
-
-// Auth routes
-
-// login
+app.get("/", jwtAuth, pages.home);
 
 app.get("/login", AuthController.login);
 app.post("/login", AuthController.postLogin);
 
-// register
-
 app.get("/register", AuthController.register);
-app.post(
-  "/register",
-  AuthRegisterValidation,
-  AuthController.postRegister,
-  AuthController.register
-);
-
+app.post("/register", AuthRegisterValidation, AuthController.postRegister, AuthController.register);
 // logout
 
 app.get("/logout", AuthController.logout);
 
-//jwtauth
+// API Routes
+app.get("/api/tasks", jwtAuth, TaskAPI.index);
+app.get("/api/tasks/:id", jwtAuth, TaskAPI.show);
+app.post("/api/tasks", jwtAuth, TaskAPI.store);
+app.put("/api/tasks/:id", jwtAuth, TaskAPI.update);
+app.delete("/api/tasks/:id", jwtAuth, TaskAPI.destroy);
 
-app.get("/", jwtAuth, pages.home);
-
-
+app.get("/api/categories", jwtAuth, CategoryAPI.index);
+app.get("/api/categories/:id", jwtAuth, CategoryAPI.show);
+app.post("/api/categories", jwtAuth, CategoryAPI.store);
+app.put("/api/categories/:id", jwtAuth, CategoryAPI.update);
+app.delete("/api/categories/:id", jwtAuth, CategoryAPI.destroy);
 // error
+
 app.use((req, res) => {
   res.status(404).render("errors/404", { layout: "layouts/error" });
 });

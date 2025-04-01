@@ -7,7 +7,7 @@ export const show = async (req, res, next) => {
   const id = req.params.id;
   const task = await Task.query().findById(id).withGraphFetched("category");
 
-  if (!task) {
+  if (!task || task.user_id !== req.user.id) {
     return res.status(404).json({ message: "Task not found." });
   }
 
@@ -18,7 +18,9 @@ export const show = async (req, res, next) => {
  * Get all tasks
  */
 export const index = async (req, res, next) => {
-  const tasks = await Task.query().withGraphFetched("category");
+  const tasks = await Task.query()
+    .where("user_id", req.user.id)
+    .withGraphFetched("category");
   return res.json(tasks);
 };
 
@@ -27,18 +29,12 @@ export const index = async (req, res, next) => {
  */
 export const store = async (req, res, next) => {
   try {
-    // get name, done and category_id from request body
     const { name, done, category_id } = req.body;
-
-    // check if record does not already exist
-    const taskExists = await Task.query().findOne({ name });
+    const taskExists = await Task.query().findOne({ name, user_id: req.user.id });
     if (taskExists) {
       return res.status(400).json({ message: "Task already exists." });
     }
-
-    // create a new task
-    const task = await Task.query().insert({ name, done, category_id });
-
+    const task = await Task.query().insert({ name, done, category_id, user_id: req.user.id });
     res.json({ message: "Task created successfully.", task });
   } catch (e) {
     res.status(500).json({ message: "Something went wrong." });
@@ -52,44 +48,22 @@ export const update = async (req, res, next) => {
   const { id } = req.params;
   const { name, done, category_id } = req.body;
   try {
-    // step 1: validate if name is provided (name is required)
     if (!name) {
-      res.status(400).json({
-        message: "Task name is required",
-      });
+      res.status(400).json({ message: "Task name is required" });
       return;
     }
-
-    // step 2: check if the task with id exists
     const task = await Task.query().findById(id);
-    if (!task) {
-      res.status(404).json({
-        message: "Task not found",
-      });
+    if (!task || task.user_id !== req.user.id) {
+      res.status(404).json({ message: "Task not found" });
       return;
     }
-
-    // step 3: check if no other task with the same name exists
-    const existingTask = await Task.query().where("name", name).first();
+    const existingTask = await Task.query().where({ name, user_id: req.user.id }).first();
     if (existingTask && existingTask.id !== Number(id)) {
-      res.status(400).json({
-        message: "Task with the same name already exists",
-      });
+      res.status(400).json({ message: "Task with the same name already exists" });
       return;
     }
-
-    // step 4: update the task with id
-    const updatedTask = await Task.query().patchAndFetchById(id, {
-      name,
-      done,
-      category_id,
-    });
-
-    // step 5: return the updated task
-    res.json({
-      message: "Task has been updated",
-      task: updatedTask,
-    });
+    const updatedTask = await Task.query().patchAndFetchById(id, { name, done, category_id });
+    res.json({ message: "Task has been updated", task: updatedTask });
   } catch (e) {
     res.status(500).json({ message: "Something went wrong." });
   }
@@ -101,13 +75,10 @@ export const update = async (req, res, next) => {
 export const destroy = async (req, res, next) => {
   try {
     const { id } = req.params;
-
-    // check if record exists
     const taskExists = await Task.query().findById(id);
-    if (!taskExists) {
+    if (!taskExists || taskExists.user_id !== req.user.id) {
       return res.status(404).json({ message: "Task not found." });
     }
-
     await Task.query().deleteById(id);
     res.json({ message: "Task deleted successfully." });
   } catch (e) {

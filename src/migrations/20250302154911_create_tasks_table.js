@@ -6,6 +6,11 @@ export function up(knex) {
     table.string("name").notNullable();
     table.boolean("done").defaultTo(false);
     table.integer("category_id").unsigned().references("id").inTable("categories");
+    table.integer("user_id")
+         .unsigned()
+         .references("id")
+         .inTable("users")
+         .onDelete("CASCADE");
     table.timestamps(true, true);
   });
 }
