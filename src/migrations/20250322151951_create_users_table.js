@@ -7,7 +7,6 @@ export function up(knex) {
     table.string("lastname").notNullable();
     table.string("email").notNullable().unique();
     table.string("password").notNullable();
-    table.integer("role_id").unsigned().references("id").inTable("roles");
     table.timestamps(true, true);
   });
 }

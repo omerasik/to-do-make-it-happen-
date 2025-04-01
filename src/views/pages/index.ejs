@@ -1,49 +1,49 @@
-<section class="active-tasks">
-  <h2>Pfff, zoveel werk!</h2>
-  <form id="task-form">
-    <input type="text" name="taskName" placeholder="Wat moet er gebeuren?" aria-label="New task name">
-    <button type="submit">+</button>
-  </form>
+  <section class="active-tasks">
+    <h2>Pfff, zoveel werk!</h2>
+    <form id="task-form">
+      <input type="text" name="taskName" placeholder="Wat moet er gebeuren?" aria-label="New task name">
+      <button type="submit">+</button>
+    </form>
 
-  <ul class="tasks-list" id="active-tasks-list">
-    <% tasks.forEach(task => { %>
-      <% if (!task.done) { %>
-        <li data-task-id="<%= task.id %>">
-          <article class="task">
-            <button type="button" class="complete-btn">○</button>
-            <p><%= task.name %></p>
-            <menu class="task-actions">
-              <button type="button" class="edit-task">✏️</button>
-              <button type="button" class="delete-task">🗑️</button>
-            </menu>
-          </article>
-        </li>
-        
-      <% } %>
-    <% }) %>
-  </ul>
-</section>
+    <ul class="tasks-list" id="active-tasks-list">
+      <% tasks.forEach(task => { %>
+        <% if (!task.done) { %>
+          <li data-task-id="<%= task.id %>">
+            <article class="task">
+              <button type="button" class="complete-btn">○</button>
+              <p><%= task.name %></p>
+              <menu class="task-actions">
+                <button type="button" class="edit-task">✏️</button>
+                <button type="button" class="delete-task">🗑️</button>
+              </menu>
+            </article>
+          </li>
+          
+        <% } %>
+      <% }) %>
+    </ul>
+  </section>
 
-<section class="completed-tasks">
-  <h2>Al gedaan!</h2>
-  <ul class="tasks-list" id="completed-tasks-list">
-    <% tasks.forEach(task => { %>
-      <% if (task.done) { %>
-        <li data-task-id="<%= task.id %>">
-          <article class="task">
-            <button type="button" class="complete-btn">✓</button>
-            <p><%= task.name %></p>
-            <menu class="task-actions">
-              <button type="button" class="edit-task">✏️</button>
-              <button type="button" class="delete-task">🗑️</button>
-            </menu>
-          </article>
-        </li>
-      <% } %>
-    <% }) %>
-  </ul>
-</section>
+  <section class="completed-tasks">
+    <h2>Al gedaan!</h2>
+    <ul class="tasks-list" id="completed-tasks-list">
+      <% tasks.forEach(task => { %>
+        <% if (task.done) { %>
+          <li data-task-id="<%= task.id %>">
+            <article class="task">
+              <button type="button" class="complete-btn">✓</button>
+              <p><%= task.name %></p>
+              <menu class="task-actions">
+                <button type="button" class="edit-task">✏️</button>
+                <button type="button" class="delete-task">🗑️</button>
+              </menu>
+            </article>
+          </li>
+        <% } %>
+      <% }) %>
+    </ul>
+  </section>
 
 
 
-<script src="/js/app.js"></script>
+  <script src="/js/app.js"></script>

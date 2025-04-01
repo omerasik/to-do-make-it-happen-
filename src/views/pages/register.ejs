@@ -21,19 +21,6 @@
         <% } %>
       </div>
     <% }); %>
-
-    <div class="form-group">
-      <label for="role">Rol</label>
-      <select name="role" id="role">
-        <option value="">-- Kies een rol --</option>
-        <% roles.forEach(function(r) { %>
-          <option value="<%= r.id %>"><%= r.name %></option>
-        <% }); %>
-      </select>
-      <% if (formErrorFields && formErrorFields.role) { %>
-        <p class="error"><%= formErrorFields.role %></p>
-      <% } %>
-    </div>
     
 
     <button type="submit">Registreer</button>

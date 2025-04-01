@@ -12,5 +12,4 @@ export default [
   body("password")
     .isLength({ min: 6 })
     .withMessage("Wachtwoord moet bestaan uit minstens zes tekens."),
-  body("role").notEmpty().withMessage("De gebruiker heeft een rol nodig."),
 ];

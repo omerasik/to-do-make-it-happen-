@@ -2,7 +2,6 @@ import { validationResult } from "express-validator";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import User from "../models/User.js";
-import Role from "../models/Role.js";
 
 // get register
 export const register = async (req, res) => {
@@ -37,15 +36,12 @@ export const register = async (req, res) => {
     },
   ];
 
-  const roles = await Role.query();
-
   const flash = req.flash || {};
   const formErrorFields = req.formErrorFields || {};
 
   res.render("pages/register", {
     layout: "layouts/login",
     inputs,
-    roles,
     flash,
     formErrorFields,
   });
@@ -67,16 +63,11 @@ export const postRegister = async (req, res, next) => {
       return next();
     }
 
-    const { firstname, lastname, email, password, role } = req.body;
+    const { firstname, lastname, email, password} = req.body;
 
     const existingUser = await User.query().findOne({ email });
-    const existingRole = await Role.query().findById(role);
 
-    if (!existingRole) {
-      req.flash = { type: "danger", message: "Deze rol bestaat niet." };
-      req.formErrorFields = { role: "Deze rol bestaat niet." };
-      return next();
-    }
+
 
     if (existingUser) {
       req.flash = { type: "danger", message: "Dit e-mail adres is al in gebruik." };
@@ -91,7 +82,6 @@ export const postRegister = async (req, res, next) => {
       lastname,
       email,
       password: hashedPassword,
-      role_id: parseInt(role), // hier bewaart die de rol
     });
 
     res.redirect("/login");
