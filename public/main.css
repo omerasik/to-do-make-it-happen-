@@ -240,6 +240,17 @@ text-align: center;
 font-size: 24px;
 }
 
+.input-field,
+.form-group input,
+.form-group select {
+width: 100%;
+padding: 12px;
+margin-bottom: 15px;
+border: 1px solid #ddd;
+border-radius: 5px;
+
+}
+
 
 .submit-btn,
 .auth-container button {
@@ -250,6 +261,7 @@ border: none;
 border-radius: 5px;
 color: #ffffff;
 cursor: pointer;
+transition: background-color 0.3s;
 font-size: 16px;
 margin-top: 10px;
 }

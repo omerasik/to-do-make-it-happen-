@@ -1,4 +1,3 @@
-// src/controllers/PageController.js
 import Task from "../models/Task.js";
 import Category from "../models/Category.js";
 
