@@ -1,4 +1,3 @@
-/* main.css */
 * {
 margin: 0;
 padding: 0;
@@ -6,50 +5,54 @@ box-sizing: border-box;
 font-family: Arial, sans-serif;
 }
 
-
 body {
 display: grid;
 grid-template-columns: 280px 1fr;
-grid-template-rows: auto 1fr auto;
+grid-template-rows: 60px 1fr 40px;
 min-height: 100vh;
-background-color: #4340a0;
-color: white;
+background-color: #bf4967;
+color: #ffffff;
 }
 
 .top-header {
-background-color: #25031b;
+background-color: #622953;
 padding: 1rem 2rem;
 grid-column: 1 / -1;
 display: flex;
 align-items: center;
-gap: 12px;
+position: relative;
 }
 
 .logo {
-background-color: #88b116;
+background-color: #ffab7d;
 width: 32px;
 height: 32px;
 border-radius: 50%;
 display: flex;
 align-items: center;
 justify-content: center;
-color: white;
 font-size: 18px;
+color: #ffffff;
 }
 
+.user-info {
+margin-left: auto;
+font-size: 16px;
+font-weight: bold;
+color: #ffffff;
+}
 
 .categories-nav {
-background-color: #412809;
-padding: 20px;
-border-right: 1px solid #5eac15;
-display: flex;
-flex-direction: column;
 grid-column: 1;
 grid-row: 2;
+background-color: #87335a;
+padding: 20px;
+position: relative;
 }
 
 .categories-nav h2 {
 margin-bottom: 15px;
+font-size: 18px;
 }
 
 .categories-nav ul {
@@ -58,90 +61,135 @@ margin-bottom: 20px;
 }
 
 .categories-nav li {
+padding: 8px;
+margin-bottom: 8px;
+border-radius: 4px;
 display: flex;
 justify-content: space-between;
 align-items: center;
-padding: 10px;
-margin-bottom: 5px;
 cursor: pointer;
+}
+
+.category-link {
+text-decoration: none;
+color: #ffffff;
+flex-grow: 1;
+}
+
+.delete-category {
+background: none;
+border: none;
+color: #ffffff;
+cursor: pointer;
+font-size: 16px;
+opacity: 0.8;
+}
+
+#new-category-form {
+display: flex;
+gap: 8px;
+margin-top: 15px;
+}
+
+#new-category-form input {
+flex: 1;
+padding: 6px;
+border: none;
 border-radius: 4px;
 }
 
-.categories-nav li:hover {
-background-color: #2a2a40;
+#new-category-form button {
+padding: 6px 10px;
+background-color: #ffab7d;
+border: none;
+border-radius: 4px;
+color: #ffffff;
+cursor: pointer;
 }
 
-.login-btn {
-margin-top: auto;
+.logout-container {
+position: absolute;
+bottom: 20px;
+left: 20px;
+right: 20px;
+}
+
+.logout-btn {
+display: block;
 padding: 10px 20px;
-background-color: #032711;
+background-color: #ff6f73;
 border-radius: 4px;
-color: white;
+color: #ffffff;
+text-align: center;
 text-decoration: none;
 cursor: pointer;
 }
 
-/* Main Content */
 main {
 grid-column: 2;
 grid-row: 2;
 padding: 30px;
+background-color: #bf4967;
+border-radius: 4px;
+margin: 20px;
 }
 
-/* Task Form */
+.active-tasks h2,
+.completed-tasks h2 {
+margin-bottom: 15px;
+font-size: 20px;
+}
+
 #task-form {
 display: flex;
 gap: 10px;
-margin: 20px 0;
+margin-bottom: 20px;
 }
 
 #task-form input {
 flex: 1;
-padding: 12px;
+padding: 10px;
 border: none;
 border-radius: 4px;
-background-color: white;
+background-color: #ffffff;
 color: #1a202c;
 }
 
 #task-form button {
-padding: 0 20px;
+padding: 0 15px;
 background-color: #da0808;
 border: none;
 border-radius: 4px;
-color: white;
+color: #ffffff;
 font-size: 20px;
 cursor: pointer;
 }
 
-/* Tasks List */
 .tasks-list {
 list-style: none;
 }
 
 .task {
+background-color: #ffffff;
+color: #1a202c;
+padding: 10px;
+border-radius: 4px;
 display: flex;
 align-items: center;
-gap: 10px;
-padding: 12px;
-background-color: white;
 margin-bottom: 10px;
-border-radius: 4px;
-color: #1a202c;
 }
 
 .complete-btn {
-color: #119122;
 background: none;
 border: none;
-cursor: pointer;
+color: #119122;
 font-size: 16px;
+cursor: pointer;
 }
 
-.task-actions {
-display: flex;
-gap: 8px;
-margin-left: auto;
+.task p {
+flex: 1;
+margin-left: 10px;
 }
 
 .task-actions button {
@@ -149,75 +197,71 @@ background: none;
 border: none;
 cursor: pointer;
 font-size: 16px;
-padding: 4px;
+margin-left: 8px;
 }
 
-/* Completed Tasks */
 .completed-tasks {
 margin-top: 30px;
 }
 
-/* Footer */
 footer {
 grid-column: 1 / -1;
 grid-row: 3;
-background-color: #032711;
+background-color: #ff6f73;
 text-align: center;
 padding: 10px;
+font-size: 14px;
 }
-
-
-/* Login page */
 
 .login-body {
 display: flex;
 justify-content: center;
 align-items: center;
 min-height: 100vh;
-background-color: #0d350c;
+margin: 0;
 }
 
-
-.login-container {
-
-background-color: white;
-padding: 20px;
+.login-container,
+.auth-container {
+background-color: #ffffff;
+color: #1a202c;
+padding: 30px;
 border-radius: 10px;
-box-shadow: 0 4px 8px rgba(8, 41, 23, 0.2);
-width: 300px;
+box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+width: 360px;
+margin: 20px;
+}
+
+.login-container h2,
+.auth-container h2 {
+margin-bottom: 25px;
+color: #87335a;
 text-align: center;
-color: #333;
+font-size: 24px;
 }
 
-.login-container h2 {
-margin-bottom: 20px;
-color: #333;
-}
 
-.input-field {
-display: block;
+.submit-btn,
+.auth-container button {
 width: 100%;
-padding: 10px;
-margin: 10px 0;
-border: 1px solid #5c16b8;
-border-radius: 5px;
-box-sizing: border-box;
-}
-
-
-.submit-btn {
+padding: 12px;
 background-color: #91215e;
-color: white;
 border: none;
-padding: 10px;
-width: 100%;
 border-radius: 5px;
+color: #ffffff;
 cursor: pointer;
-transition: background-color 0.3s;
+font-size: 16px;
+margin-top: 10px;
 }
 
-.submit-btn:hover {
-background-color: #96171d;
+.login-container p,
+.auth-container p {
+margin-top: 20px;
+text-align: center;
 }
 
-
+.login-container a,
+.auth-container a {
+color: #91215e;
+text-decoration: none;
+}
