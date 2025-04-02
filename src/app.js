@@ -58,9 +58,7 @@ app.delete("/api/categories/:id", jwtAuth, CategoryAPI.destroy);
 // error
 
 app.use((req, res) => {
-  res.status(404).render("errors/404", { layout: "layouts/error" });
-});
-
+  res.status(404).render("errors/error")});; 
 // server start
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
